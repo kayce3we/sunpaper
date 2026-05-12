@@ -92,6 +92,24 @@
     border-color: var(--ink);
   }
 
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink-mid);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--ink);
+  }
+
   .hero {
     min-height: 100vh;
     display: flex;
@@ -411,11 +429,160 @@
     color: rgba(250, 250, 247, 0.7);
   }
 
+  .approach-section {
+    background: var(--warm-white);
+  }
+
+  .approach-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .approach-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .approach-text h2 em {
+    font-style: italic;
+    color: var(--ink-mid);
+  }
+
+  .approach-text p {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+
+  .approach-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .approach-step {
+    background: var(--cream);
+    padding: 28px 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: background 0.2s ease;
+  }
+
+  .approach-step:hover {
+    background: var(--warm-white);
+  }
+
+  .step-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--sun);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 32px;
+  }
+
+  .step-content h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .step-content p {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
+
+  .story-section {
+    background: var(--cream);
+  }
+
+  .story-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 64px;
+  }
+
+  .story-block h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .story-block p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-mid);
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+
+  .story-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .stat-item {
+    border-left: 2px solid var(--sun);
+    padding-left: 20px;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-light);
+    letter-spacing: 0.04em;
+  }
+
   @media (max-width: 768px) {
     nav { padding: 0 24px; }
+    .nav-links { gap: 16px; }
+    .nav-link { display: none; }
     .hero { padding: 100px 24px 80px; }
     section { padding: 80px 24px; }
     .values-grid { grid-template-columns: 1fr; }
+    .approach-inner { grid-template-columns: 1fr; gap: 48px; }
+    .story-grid { grid-template-columns: 1fr; gap: 48px; }
     .contact-inner { flex-direction: column; align-items: flex-start; }
     .contact-action { align-items: flex-start; }
     footer { padding: 24px; }
@@ -442,7 +609,12 @@
     </div>
     <span class="logo-name">Sunpaper Labs</span>
   </a>
-  <a class="nav-contact" href="mailto:hello@sunpaperlabs.com">Contact</a>
+  <div class="nav-links">
+    <a class="nav-link" href="#about">About</a>
+    <a class="nav-link" href="#approach">Approach</a>
+    <a class="nav-link" href="#story">Story</a>
+    <a class="nav-contact" href="mailto:info@sunpaperlabs.com">Contact</a>
+  </div>
 </nav>
 
 <section class="hero">
@@ -450,8 +622,8 @@
   <h1>Thoughtfully crafted<br><em>apps for everyday life</em></h1>
   <p class="hero-sub">Sunpaper Labs builds consumer mobile apps that are simple, beautiful, and genuinely useful.</p>
   <div class="hero-actions">
-    <a class="btn-primary" href="mailto:hello@sunpaperlabs.com">Get in touch</a>
-    <a class="btn-secondary" href="#about">Learn more →</a>
+    <a class="btn-primary" href="mailto:info@sunpaperlabs.com">Get in touch</a>
+    <a class="btn-secondary" href="#approach">Learn more →</a>
   </div>
   <div class="scroll-hint">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
@@ -493,12 +665,83 @@
   </div>
 </section>
 
+<section class="approach-section" id="approach">
+  <div class="approach-inner">
+    <div class="approach-text">
+      <p class="section-label">How we work</p>
+      <h2>From idea to<br><em>App Store</em></h2>
+      <p>We believe the best apps come from a deep understanding of what people actually need — not from chasing trends or adding features for their own sake.</p>
+      <p>Every product we build goes through the same deliberate process: research, simplify, craft, ship, and improve.</p>
+    </div>
+    <div class="approach-steps">
+      <div class="approach-step">
+        <span class="step-num">1</span>
+        <div class="step-content">
+          <h3>Understand the problem</h3>
+          <p>We spend time with real users to understand what they actually need, not just what they say they want.</p>
+        </div>
+      </div>
+      <div class="approach-step">
+        <span class="step-num">2</span>
+        <div class="step-content">
+          <h3>Design for simplicity</h3>
+          <p>We cut features until only the essential remains. Every tap, every screen, every word is intentional.</p>
+        </div>
+      </div>
+      <div class="approach-step">
+        <span class="step-num">3</span>
+        <div class="step-content">
+          <h3>Build with care</h3>
+          <p>We craft every detail — from interactions to edge cases — with the same attention a small team affords.</p>
+        </div>
+      </div>
+      <div class="approach-step">
+        <span class="step-num">4</span>
+        <div class="step-content">
+          <h3>Ship and listen</h3>
+          <p>We launch, gather real feedback, and iterate continuously. Good products are never finished.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="story-section" id="story">
+  <div class="story-inner">
+    <p class="section-label">Our story</p>
+    <h2 class="section-heading">A small studio with a big belief in craft</h2>
+    <div class="story-grid">
+      <div class="story-block">
+        <p>Sunpaper Labs is an independent mobile app studio based in New York City. We were founded on a simple belief: that consumer software can be both genuinely useful and genuinely beautiful.</p>
+        <p>We build apps for everyday people — tools that feel natural, respect your time, and get out of the way when they're done. No subscriptions you didn't ask for. No dark patterns. No unnecessary complexity.</p>
+        <p>We're a small team, and we think that's a feature. It means every app we ship reflects real care and real decisions — not a committee and a roadmap.</p>
+      </div>
+      <div class="story-stat">
+        <div class="stat-item">
+          <p class="stat-num">NYC</p>
+          <p class="stat-label">Based in New York City</p>
+        </div>
+        <div class="stat-item">
+          <p class="stat-num">iOS</p>
+          <p class="stat-label">Native mobile apps</p>
+        </div>
+        <div class="stat-item">
+          <p class="stat-num">2026</p>
+          <p class="stat-label">Founded</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="contact-section" id="contact">
   <div class="contact-inner">
     <h2 class="contact-heading">Let's make something<br><em>worth using.</em></h2>
     <div class="contact-action">
-      <a class="btn-sun" href="mailto:hello@sunpaperlabs.com">Say hello →</a>
-      <a class="contact-email" href="mailto:hello@sunpaperlabs.com">hello@sunpaperlabs.com</a>
+      <a class="btn-sun" href="mailto:info@sunpaperlabs.com">Say hello →</a>
+      <a class="contact-email" href="mailto:info@sunpaperlabs.com">info@sunpaperlabs.com</a>
     </div>
   </div>
 </section>
@@ -507,7 +750,7 @@
   <div class="footer-inner">
     <p class="footer-copy">© 2026 Sunpaper Labs LLC. All rights reserved.</p>
     <div class="footer-links">
-      <a href="mailto:hello@sunpaperlabs.com">Contact</a>
+      <a href="mailto:info@sunpaperlabs.com">Contact</a>
       <a href="/privacy">Privacy</a>
     </div>
   </div>
